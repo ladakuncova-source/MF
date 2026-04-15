@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MARLO FUND – Investor Newsletter | Prosinec 2025</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --cyan: #00C2D4;
+    --cyan-light: #E0F9FB;
+    --sand: #F5F2ED;
+    --warm-gray: #8C8880;
+    --text: #1A1A1A;
+    --border: #E2DDD8;
+    --white: #FFFFFF;
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .email-wrap {
+    max-width: 680px;
+    margin: 40px auto;
+    background: var(--white);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 40px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .logo-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .logo-text span { color: var(--cyan); }
+  .newsletter-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .header-hero {
+    padding: 36px 40px 40px;
+  }
+  .hero-kicker {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 12px;
+  }
+  .hero-headline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--white);
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+    max-width: 460px;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    max-width: 380px;
+    line-height: 1.65;
+  }
+  .header-stripe {
+    height: 4px;
+    background: linear-gradient(90deg, var(--cyan) 0%, #0077B6 50%, transparent 100%);
+  }
+
+  /* ── KEY METRICS ── */
+  .metrics-section {
+    background: var(--navy);
+    padding: 0 40px 40px;
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .metric-cell {
+    background: rgba(255,255,255,0.04);
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .metric-cell-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 6px;
+  }
+  .metric-cell-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .metric-cell-value.up { color: var(--cyan); }
+  .metric-cell-note {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 4px;
+  }
+
+  /* ── BODY SECTIONS ── */
+  .body-section {
+    padding: 36px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+    line-height: 1.25;
+  }
+  .section-body {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.75;
+  }
+  .section-body p { margin-bottom: 12px; }
+  .section-body p:last-child { margin-bottom: 0; }
+
+  /* ── PERFORMANCE TABLE ── */
+  .perf-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 13px;
+  }
+  .perf-table thead tr {
+    background: var(--navy);
+  }
+  .perf-table thead th {
+    color: rgba(255,255,255,0.6);
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: right;
+  }
+  .perf-table thead th:first-child { text-align: left; }
+  .perf-table tbody tr { border-bottom: 1px solid var(--border); }
+  .perf-table tbody tr:last-child { border-bottom: none; font-weight: 500; background: var(--sand); }
+  .perf-table tbody td {
+    padding: 10px 14px;
+    text-align: right;
+    color: var(--text);
+  }
+  .perf-table tbody td:first-child { text-align: left; color: #555; }
+  .badge-up {
+    display: inline-block;
+    background: var(--green-light);
+    color: #085041;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+  .badge-hurdle {
+    display: inline-block;
+    background: var(--amber-light);
+    color: #633806;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  /* ── SHARE CLASS BOX ── */
+  .share-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .share-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .share-card-header {
+    background: var(--navy);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .share-card-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.05em;
+  }
+  .share-card-type {
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+  }
+  .share-card-body {
+    padding: 16px;
+  }
+  .share-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .share-big span { color: var(--cyan); font-size: 18px; }
+  .share-return {
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--green);
+    margin-top: 6px;
+  }
+  .share-desc {
+    font-size: 12px;
+    color: var(--warm-gray);
+    margin-top: 8px;
+    line-height: 1.5;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+
+  /* ── PROJECT CARDS ── */
+  .project-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px;
+    position: relative;
+  }
+  .project-card-name {
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .project-card-location {
+    font-size: 11px;
+    color: var(--warm-gray);
+    margin-bottom: 12px;
+  }
+  .project-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .project-stat-label {
+    font-size: 11px;
+    color: var(--warm-gray);
+  }
+  .project-stat-value {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .project-margin {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .margin-bar-wrap {
+    flex: 1;
+    height: 5px;
+    background: var(--border);
+    border-radius: 3px;
+    margin: 0 10px;
+    overflow: hidden;
+  }
+  .margin-bar { height: 100%; border-radius: 3px; background: var(--cyan); }
+  .margin-pct { font-size: 12px; font-weight: 500; color: var(--cyan); }
+  .project-status {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 20px;
+  }
+  .status-permitting { background: var(--amber-light); color: #633806; }
+  .status-construction { background: var(--green-light); color: #085041; }
+  .status-development { background: #E6F1FB; color: #0C447C; }
+
+  /* ── HURDLE MODEL ── */
+  .hurdle-box {
+    background: var(--sand);
+    border-left: 3px solid var(--cyan);
+    padding: 18px 20px;
+    margin-top: 20px;
+    border-radius: 0 4px 4px 0;
+  }
+  .hurdle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .hurdle-row:last-child { border-bottom: none; font-weight: 500; }
+  .hurdle-label { color: #555; }
+  .hurdle-value { color: var(--navy); font-weight: 500; }
+
+  /* ── QUOTE ── */
+  .quote-box {
+    background: var(--navy);
+    padding: 32px 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .quote-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    line-height: 1.5;
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+  .quote-attr {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+  .quote-attr strong { color: rgba(255,255,255,0.75); font-weight: 500; }
+
+  /* ── PORTFOLIO SUMMARY ── */
+  .portfolio-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    gap: 12px;
+  }
+  .portfolio-row:last-child { border-bottom: none; }
+  .portfolio-name { flex: 2; color: #333; }
+  .portfolio-num { flex: 1; text-align: right; color: var(--navy); font-weight: 500; }
+  .portfolio-bar-wrap { flex: 2; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .portfolio-bar { height: 100%; border-radius: 3px; }
+
+  /* ── OUTLOOK ── */
+  .outlook-items {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .outlook-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+  .outlook-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--cyan-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+    color: #0077B6;
+    font-weight: 700;
+  }
+  .outlook-title { font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 3px; }
+  .outlook-desc { font-size: 12px; color: var(--warm-gray); line-height: 1.55; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    padding: 28px 40px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .footer-logo span { color: var(--cyan); }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+  }
+  .footer-contact {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.8;
+  }
+  .footer-disclaimer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 10px;
+    color: rgba(255,255,255,0.2);
+    line-height: 1.7;
+    text-align: left;
+  }
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="email-wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo-text">MARLO <span>FUND</span></div>
+      <div class="newsletter-tag">Investor Newsletter · Prosinec 2025</div>
+    </div>
+    <div class="header-hero">
+      <div class="hero-kicker">Výroční výsledky — MARLO DEVELOPMENT podfond I.</div>
+      <div class="hero-headline">Hurdle překročen.<br>Silný závěr roku 2025.</div>
+      <div class="hero-sub">Výnos investičních akcií dosáhl 11,47 % za rok 2025 — nad garantovanou hranicí 10 % p.a. Celková hodnota aktiv fondu překonala 256 mil. Kč.</div>
+    </div>
+  </div>
+
+  <!-- METRICS BAR -->
+  <div class="metrics-section">
+    <div class="metrics-grid">
+      <div class="metric-cell">
+        <div class="metric-cell-label">NAV fondu</div>
+        <div class="metric-cell-value up">240,5 mil.</div>
+        <div class="metric-cell-note">Vlastní kapitál k 31. 12. 2025</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-cell-label">Výnos IAA (p.a.)</div>
+        <div class="metric-cell-value up">+11,47 %</div>
+        <div class="metric-cell-note">Prioritní investiční akcie</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-cell-label">Aktiva celkem</div>
+        <div class="metric-cell-value">256,8 mil.</div>
+        <div class="metric-cell-note">Portfolio nemovitostních projektů</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-stripe"></div>
+
+  <!-- LETTER FROM MARTIN -->
+  <div class="body-section">
+    <div class="section-eyebrow">Slovo zakladatele</div>
+    <div class="section-title">Vážení investoři</div>
+    <div class="section-body">
+      <p>S potěšením vám oznamuji, že MARLO DEVELOPMENT podfond I. zakončil rok 2025 s výnosem 11,47 % na investiční akcii — a překročil tak garantovanou hranici 10 % p.a., která zakládá nárok na výkonnostní participaci.</p>
+      <p>Celkový výnos fondu za rok 2025 dosáhl <strong>30,08 mil. Kč</strong>, přičemž hlavním motorem byl růst hodnoty našich developerských SPV a jejich znalecká přecenění. To je přímý odraz práce, kterou stavíme na správných lokalitách — Kutné Hoře, Čakovicích a Braníku.</p>
+      <p>Moderní Malín II. zahajuje výstavbu v září 2026 s plánovanou kolaudací ve 4. čtvrtletí 2027. Čakovice mají vydané územní rozhodnutí a žádost o stavební povolení podanou v 11/2025. Braník (Braniq) má vydané stavební povolení — probíhá demolice stávajících budov a pracujeme na optimalizaci projektu pro lepší využitelnost komerčních prostor. Portfolio pracuje a hodnota roste.</p>
+      <p>Fond zároveň aktivně buduje nové příjmy z úroků: k 31. 12. 2025 jsme jako věřitel SPV projektů vykazovali úvěrovou knihu ve výši 39,3 mil. Kč, která do výnosů roku 2025 přispěla 2,3 mil. Kč — a v roce 2026 tento příspěvek nadále poroste.</p>
+      <p>Děkuji za vaši důvěru a těším se na to, co přinese rok 2026.</p>
+    </div>
+    <div style="margin-top:20px; font-size:13px; color: var(--warm-gray);">
+      <strong style="color:var(--navy);">Martin Louda</strong><br>
+      Managing Partner &amp; Zakladatel MARLO<br>
+      martin.louda@marlo.cz · +420 602 825 772
+    </div>
+  </div>
+
+  <!-- PERFORMANCE -->
+  <div class="body-section">
+    <div class="section-eyebrow">Výkonnost fondu</div>
+    <div class="section-title">Přehled výsledků k 31. 12. 2025</div>
+    <div class="section-body">
+      <p>Fond vykázal kladný výsledek ve všech sledovaných ukazatelích. Celkový výnos Y překonal limitní výnos YL1 (hurdle 10 % p.a.), čímž byla aktivována výkonnostní složka dle statutu fondu.</p>
+    </div>
+
+    <table class="perf-table">
+      <thead>
+        <tr>
+          <th>Ukazatel</th>
+          <th>Hodnota (Kč)</th>
+          <th>Poznámka</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Vlastní kapitál (NAV)</td>
+          <td>240 538 597</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Aktiva celkem</td>
+          <td>256 770 613</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Celkový výnos Y za rok</td>
+          <td>30 083 945</td>
+          <td><span class="badge-up">↑ nad hurdle</span></td>
+        </tr>
+        <tr>
+          <td>Limitní výnos YL1 (hurdle 10 %)</td>
+          <td>20 045 465</td>
+          <td><span class="badge-hurdle">prahová hodnota</span></td>
+        </tr>
+        <tr>
+          <td>Výnosy z úroků + přecenění pohledávek</td>
+          <td>2 311 788</td>
+          <td><span class="badge-up">carry příjem</span></td>
+        </tr>
+        <tr>
+          <td>Přebytek nad hurdle</td>
+          <td>10 038 480</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Alokace výnosu — investoři (IAA)</td>
+          <td>23 057 009</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>Alokace výnosu — výkonnostní (IAB)</td>
+          <td>7 026 936</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SHARE CLASSES -->
+  <div class="body-section">
+    <div class="section-eyebrow">Třídy akcií</div>
+    <div class="section-title">Hodnota akcií k 31. 12. 2025</div>
+    <div class="section-body">
+      <p>Fond vydává dva druhy akcií: prioritní investiční akcie (IAA), jejichž držitelé mají nárok na garantovaný výnos 10 % p.a., a výkonnostní akcie (IAB), které participují na zisku nad tuto hranici.</p>
+    </div>
+
+    <div class="share-cards">
+      <div class="share-card">
+        <div class="share-card-header">
+          <div class="share-card-name">IAA — Prioritní investiční akcie</div>
+        </div>
+        <div class="share-card-body">
+          <div class="share-big">1,1147 <span>Kč</span></div>
+          <div class="share-return">+11,47 % p.a.</div>
+          <div class="share-desc">
+            Počáteční hodnota: 1,0000 Kč<br>
+            Počet akcií: 200 454 653 ks<br>
+            Garantovaný výnos: 10 % p.a.<br>
+            Hurdle překročen: <strong style="color:var(--green);">Ano ✓</strong>
+          </div>
+        </div>
+      </div>
+      <div class="share-card">
+        <div class="share-card-header">
+          <div class="share-card-name">IAB — Výkonnostní akcie</div>
+        </div>
+        <div class="share-card-body">
+          <div class="share-big">1,6952 <span>Kč</span></div>
+          <div class="share-return">+69,52 % p.a.</div>
+          <div class="share-desc">
+            Počáteční hodnota: 1,0000 Kč<br>
+            Počet akcií: 9 999 999 ks<br>
+            Výkonnostní alokace: 7 026 936 Kč<br>
+            Model: zisk nad hurdle dle statutu
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HURDLE MODEL -->
+  <div class="body-section">
+    <div class="section-eyebrow">Výnosový model</div>
+    <div class="section-title">Jak funguje hurdle model</div>
+    <div class="section-body">
+      <p>Investoři (IAA) mají garantovaný preferenční výnos 10 % p.a. Teprve pokud fond tuto hranici překoná, dělí se zisk nad ní v poměru <strong>70 % investoři / 30 % manažeři</strong> (IAB). V roce 2025 byl přebytek nad hurdle 10,04 mil. Kč.</p>
+    </div>
+    <div class="hurdle-box">
+      <div class="hurdle-row">
+        <span class="hurdle-label">Limitní výnos YL1 (10 % p.a. z investované báze)</span>
+        <span class="hurdle-value">20 045 465 Kč</span>
+      </div>
+      <div class="hurdle-row">
+        <span class="hurdle-label">Skutečný výnos fondu Y</span>
+        <span class="hurdle-value" style="color:var(--green);">30 083 945 Kč</span>
+      </div>
+      <div class="hurdle-row">
+        <span class="hurdle-label">Přebytek (Y − YL1)</span>
+        <span class="hurdle-value">10 038 480 Kč</span>
+      </div>
+      <div class="hurdle-row">
+        <span class="hurdle-label">→ 70 % investoři (IAA) + prioritní výnos</span>
+        <span class="hurdle-value">23 057 009 Kč</span>
+      </div>
+      <div class="hurdle-row">
+        <span class="hurdle-label">→ 30 % manažeři (IAB — výkonnostní akcie)</span>
+        <span class="hurdle-value">7 026 936 Kč</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO -->
+  <div class="body-section">
+    <div class="section-eyebrow">Projekty v portfoliu</div>
+    <div class="section-title">Nemovitostní portfolio — přehled</div>
+    <div class="section-body">
+      <p>Fond drží podíly v pěti developerských projektech s celkovým plánovaným příjmem <strong>4,3 mld. Kč</strong> a odhadovaným ziskem <strong>879 mil. Kč</strong> (konzervativní scénář se srážkou 5 % z tržních výnosů na celkových nákladech). Investiční akcie dávají předkupní právo na byty ve všech projektech.</p>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <div class="portfolio-row">
+        <div class="portfolio-name" style="font-weight:500;font-size:12px;color:var(--warm-gray);">Projekt</div>
+        <div class="portfolio-num" style="font-weight:500;font-size:12px;color:var(--warm-gray);">Náklady</div>
+        <div class="portfolio-bar-wrap"></div>
+        <div class="portfolio-num" style="font-weight:500;font-size:12px;color:var(--warm-gray);">Příjem</div>
+      </div>
+      <div class="portfolio-row">
+        <div class="portfolio-name">Moderní Malín II. <span style="font-size:11px;color:var(--warm-gray);">— 10 rodinných domů</span></div>
+        <div class="portfolio-num">80 mil.</div>
+        <div class="portfolio-bar-wrap"><div class="portfolio-bar" style="width:2.4%;background:#00C2D4;"></div></div>
+        <div class="portfolio-num">93,6 mil.</div>
+      </div>
+      <div class="portfolio-row">
+        <div class="portfolio-name">Moderní Malín III. <span style="font-size:11px;color:var(--warm-gray);">— 258 bytů</span></div>
+        <div class="portfolio-num">1 025 mil.</div>
+        <div class="portfolio-bar-wrap"><div class="portfolio-bar" style="width:30.2%;background:#0077B6;"></div></div>
+        <div class="portfolio-num">1 283 mil.</div>
+      </div>
+      <div class="portfolio-row">
+        <div class="portfolio-name">Moderní Malín IV. <span style="font-size:11px;color:var(--warm-gray);">— 258 bytů</span></div>
+        <div class="portfolio-num">1 025 mil.</div>
+        <div class="portfolio-bar-wrap"><div class="portfolio-bar" style="width:30.2%;background:#185FA5;"></div></div>
+        <div class="portfolio-num">1 283 mil.</div>
+      </div>
+      <div class="portfolio-row">
+        <div class="portfolio-name">Čakovice — Zahrada <span style="font-size:11px;color:var(--warm-gray);">— 48 bytů + senior house + škola</span></div>
+        <div class="portfolio-num">1 044 mil.</div>
+        <div class="portfolio-bar-wrap"><div class="portfolio-bar" style="width:30.7%;background:#1D9E75;"></div></div>
+        <div class="portfolio-num">1 318 mil.</div>
+      </div>
+      <div class="portfolio-row">
+        <div class="portfolio-name">Braniq — Braník <span style="font-size:11px;color:var(--warm-gray);">— 29 bytů + komerce + 13 stání</span></div>
+        <div class="portfolio-num">223 mil.</div>
+        <div class="portfolio-bar-wrap"><div class="portfolio-bar" style="width:6.6%;background:#D85A30;"></div></div>
+        <div class="portfolio-num">300 mil.</div>
+      </div>
+      <div class="portfolio-row" style="border-top: 1px solid var(--navy); margin-top:4px; padding-top:10px;">
+        <div class="portfolio-name" style="font-weight:500;color:var(--navy);">Celkem portfolio</div>
+        <div class="portfolio-num" style="color:var(--navy);">3 397 mil.</div>
+        <div class="portfolio-bar-wrap"></div>
+        <div class="portfolio-num" style="color:var(--green);">4 276 mil.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS DETAIL -->
+  <div class="body-section">
+    <div class="section-eyebrow">Status projektů</div>
+    <div class="section-title">Stav k 31. 12. 2025</div>
+
+    <div class="project-cards">
+      <div class="project-card">
+        <div class="project-status status-development">Příprava</div>
+        <div class="project-card-name">Moderní Malín II.</div>
+        <div class="project-card-location">Kutná Hora — Malín</div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Typ</span>
+          <span class="project-stat-value">10 rodinných domů</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Zahájení výstavby</span>
+          <span class="project-stat-value">září 2026</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Kolaudace</span>
+          <span class="project-stat-value">4Q 2027</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Cena dům / m²</span>
+          <span class="project-stat-value">80 000 Kč</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Příjem (konz.)</span>
+          <span class="project-stat-value">93,6 mil. Kč</span>
+        </div>
+        <div class="project-margin">
+          <span class="project-stat-label">Marže</span>
+          <div class="margin-bar-wrap"><div class="margin-bar" style="width:19%;"></div></div>
+          <span class="margin-pct">19 %</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-status status-development">Příprava</div>
+        <div class="project-card-name">Moderní Malín III.</div>
+        <div class="project-card-location">Kutná Hora — Malín</div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Typ</span>
+          <span class="project-stat-value">258 bytů</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Parking</span>
+          <span class="project-stat-value">207 garážových stání</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Zahájení prodeje</span>
+          <span class="project-stat-value">3/2027</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Příjem (konz.)</span>
+          <span class="project-stat-value">1 283 mil. Kč</span>
+        </div>
+        <div class="project-margin">
+          <span class="project-stat-label">Marže</span>
+          <div class="margin-bar-wrap"><div class="margin-bar" style="width:29%;"></div></div>
+          <span class="margin-pct">29 %</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-status status-development">Příprava</div>
+        <div class="project-card-name">Moderní Malín IV.</div>
+        <div class="project-card-location">Kutná Hora — Malín</div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Typ</span>
+          <span class="project-stat-value">258 bytů</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Parking</span>
+          <span class="project-stat-value">207 garážových stání</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Navazuje na</span>
+          <span class="project-stat-value">Etapa III.</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Příjem (konz.)</span>
+          <span class="project-stat-value">1 283 mil. Kč</span>
+        </div>
+        <div class="project-margin">
+          <span class="project-stat-label">Marže</span>
+          <div class="margin-bar-wrap"><div class="margin-bar" style="width:29%;"></div></div>
+          <span class="margin-pct">29 %</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-status status-permitting">Povolování</div>
+        <div class="project-card-name">Čakovice — Zahrada</div>
+        <div class="project-card-location">Praha — Čakovice</div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Typ</span>
+          <span class="project-stat-value">48 bytů + senior house</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Status</span>
+          <span class="project-stat-value">ÚR vydáno, SP podáno 11/2025</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Cena byty / m²</span>
+          <span class="project-stat-value">142 771 Kč</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Příjem (konz.)</span>
+          <span class="project-stat-value">1 318 mil. Kč</span>
+        </div>
+        <div class="project-margin">
+          <span class="project-stat-label">Marže</span>
+          <div class="margin-bar-wrap"><div class="margin-bar" style="width:29%;"></div></div>
+          <span class="margin-pct">29 %</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-status status-construction">Demolice</div>
+        <div class="project-card-name">Braniq — Braník</div>
+        <div class="project-card-location">Praha 4 — Braník</div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Typ</span>
+          <span class="project-stat-value">29 bytů + komerce 471 m²</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Status</span>
+          <span class="project-stat-value">SP vydáno, demolice</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Cena byty / m²</span>
+          <span class="project-stat-value">217 231 Kč</span>
+        </div>
+        <div class="project-stat-row">
+          <span class="project-stat-label">Příjem (konz.)</span>
+          <span class="project-stat-value">300 mil. Kč</span>
+        </div>
+        <div class="project-margin">
+          <span class="project-stat-label">Marže</span>
+          <div class="margin-bar-wrap"><div class="margin-bar" style="width:39%;"></div></div>
+          <span class="margin-pct">39 %</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="quote-box">
+    <div class="quote-text">"Rezidenční development v Praze a Středočeském kraji zůstává jednou z nejrobustnějších tříd aktiv. Naše projekty kombinují reálnou hodnotu pozemků, povolení a budoucí cash flow — a to se promítá do výkonnosti fondu."</div>
+    <div class="quote-attr"><strong>Martin Louda</strong> · Managing Partner, MARLO</div>
+  </div>
+
+  <!-- OUTLOOK 2026 -->
+  <div class="body-section">
+    <div class="section-eyebrow">Výhled 2026</div>
+    <div class="section-title">Co nás čeká v roce 2026</div>
+    <div class="section-body">
+      <p>Rok 2026 bude pro MARLO klíčovým rokem: demolice a příprava Braníku, zahájení výstavby v Malíně, postup povolování v Čakovicích a akvizice pražských pozemků.</p>
+    </div>
+
+    <div class="outlook-items">
+      <div class="outlook-item">
+        <div class="outlook-icon">Q3</div>
+        <div>
+          <div class="outlook-title">Moderní Malín II. — zahájení výstavby v 9/2026</div>
+          <div class="outlook-desc">10 rodinných domů v Malíně vstupuje do výstavby v září 2026. Kolaudace je plánována na 4. čtvrtletí 2027. Projekt generuje první reálné příjmy z pre-sales a spouští monetizační fázi portfolia.</div>
+        </div>
+      </div>
+      <div class="outlook-item">
+        <div class="outlook-icon">⚖</div>
+        <div>
+          <div class="outlook-title">Čakovice — vyřízení stavebního povolení</div>
+          <div class="outlook-desc">K 31. 12. 2025 bylo vydáno územní rozhodnutí a podána žádost o stavební povolení. Očekáváme jeho vydání v průběhu roku 2026.</div>
+        </div>
+      </div>
+      <div class="outlook-item">
+        <div class="outlook-icon">→</div>
+        <div>
+          <div class="outlook-title">Malín III. &amp; IV. — příprava prodejů a zahájení výstavby</div>
+          <div class="outlook-desc">Dvě etapy s celkem 512 byty jsou v přípravné fázi. Cílíme na zahájení prodejního procesu v roce 2026.</div>
+        </div>
+      </div>
+      <div class="outlook-item">
+        <div class="outlook-icon">⌂</div>
+        <div>
+          <div class="outlook-title">Braniq — demolice zahájena, optimalizace projektu</div>
+          <div class="outlook-desc">Na základě vydaného stavebního povolení probíhá demolice stávajících budov. Souběžně pracujeme na zefektivnění výstavby a zlepšení využitelnosti a atraktivity komerčních prostor — cílem je zvýšit celkovou hodnotu projektu a jeho prodejní potenciál v prémiové lokalitě Praha 4 – Braník.</div>
+        </div>
+      </div>
+      <div class="outlook-item">
+        <div class="outlook-icon">%</div>
+        <div>
+          <div class="outlook-title">Úrokové výnosy — rostoucí stabilní příjem</div>
+          <div class="outlook-desc">Fond aktivně půjčuje kapitál svým SPV projektům. K 31. 12. 2025 dosahuje úvěrová kniha 39,3 mil. Kč, přičemž v roce 2025 přispěly úrokové výnosy a přecenění pohledávek celkem <strong>2,3 mil. Kč</strong> (7,7 % z celkového výnosu fondu). Tato složka výnosů je stabilní, nezávislá na přecenění majetku a v roce 2026 dále poroste spolu s rozvojem projektového financování.</div>
+        </div>
+      </div>
+      <div class="outlook-item">
+        <div class="outlook-icon">18</div>
+        <div>
+          <div class="outlook-title">Praha — akvizice 18 exkluzivních pozemků (cíl 2Q 2026)</div>
+          <div class="outlook-desc">MARLO má podepsané LOI na akvizici 18 exkluzivních pozemků v Praze určených k zasíťování a následnému přeprodeji. Dokončení akvizice cílíme na 2. čtvrtletí 2026. Projekt reprezentuje nový typ aktivity — rychlejší obrat kapitálu s nižší kapitálovou náročností oproti rezidenčnímu developmentu.</div>
+        </div>
+      </div>
+      <div class="outlook-item">
+        <div class="outlook-icon">+</div>
+        <div>
+          <div class="outlook-title">Fundraising — nové investice do podfondu</div>
+          <div class="outlook-desc">Fond pokračuje v otevírání pro kvalifikované investory. Minimální investice zůstává 1 mil. Kč. Máte zájem doporučit fond svým kontaktům?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUND INFO -->
+  <div class="body-section" style="background: var(--sand);">
+    <div class="section-eyebrow">Základní informace o fondu</div>
+    <div class="section-title" style="font-size:18px;">MARLO FUND SICAV a.s.</div>
+    <table style="width:100%;font-size:13px;border-collapse:collapse;margin-top:14px;">
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:8px 0;color:var(--warm-gray);">Správce</td>
+        <td style="padding:8px 0;text-align:right;color:var(--navy);font-weight:500;">AVANT investiční společnost, a.s.</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:8px 0;color:var(--warm-gray);">Podfond</td>
+        <td style="padding:8px 0;text-align:right;color:var(--navy);font-weight:500;">MARLO DEVELOPMENT podfond I.</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:8px 0;color:var(--warm-gray);">Prioritní výnos (IAA)</td>
+        <td style="padding:8px 0;text-align:right;color:var(--navy);font-weight:500;">10 % p.a.</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:8px 0;color:var(--warm-gray);">Výkonnostní participace (nad hurdle)</td>
+        <td style="padding:8px 0;text-align:right;color:var(--navy);font-weight:500;">70 % investoři / 30 % manažeři</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:8px 0;color:var(--warm-gray);">Minimální investice</td>
+        <td style="padding:8px 0;text-align:right;color:var(--navy);font-weight:500;">1 000 000 Kč</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 0;color:var(--warm-gray);">Web</td>
+        <td style="padding:8px 0;text-align:right;">
+          <a href="https://www.marlofund.cz" style="color:var(--cyan);text-decoration:none;font-weight:500;">www.marlofund.cz</a>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">MARLO <span>FUND</span></div>
+    <div class="footer-links">
+      <a href="https://www.marlofund.cz">marlofund.cz</a>
+      <a href="https://www.marlo.cz">marlo.cz</a>
+      <a href="https://www.modernimalin.cz">modernimalin.cz</a>
+      <a href="https://www.braniq.cz">braniq.cz</a>
+    </div>
+    <div class="footer-contact">
+      Martin Louda · martin.louda@marlo.cz · +420 602 825 772<br>
+      Churchill Offices II, Italská 2584/69, Praha 2
+    </div>
+    <div class="footer-disclaimer">
+      Tento newsletter je určen výhradně kvalifikovaným investorům ve smyslu § 272 zákona č. 240/2013 Sb., o investičních společnostech a investičních fondech. Informace obsažené v tomto dokumentu mají pouze informativní charakter a nepředstavují investiční doporučení ani nabídku k nákupu nebo prodeji cenných papírů. Správcem fondu je AVANT investiční společnost, a.s. Sdělení klíčových informací (KID) je dostupné na www.avantfunds.cz. Minulá výkonnost není zárukou výsledků budoucích.
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
